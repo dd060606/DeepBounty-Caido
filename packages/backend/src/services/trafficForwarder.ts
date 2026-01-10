@@ -151,13 +151,7 @@ export const createTrafficForwarder = (
 		spec.setHeader("Authorization", `Bearer ${settings.apiKey}`);
 		spec.setBody(JSON.stringify(payload), { updateContentLength: true });
 
-		sdk.requests.send(spec).catch((err) => {
-			sdk.console.error(
-				`[TrafficForwarder] Forward failed for ${payload.url}: ${String(
-					err
-				)}`
-			);
-		});
+		sdk.requests.send(spec);
 	};
 
 	/**
